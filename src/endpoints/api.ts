@@ -29,10 +29,13 @@ function quoteIdentifier(name: string): string {
  * @returns The OFFSET value, or null if page / limit is invalid
  */
 function calculateOffset(page: number, limit: number): number | null {
-  if (!Number.isSafeInteger(page) || !Number.isSafeInteger(limit)) {
-    return null
-  }
-  if (page < 1 || limit < 1 || limit > MAX_LIMIT) {
+  if (
+    !Number.isSafeInteger(page) ||
+    !Number.isSafeInteger(limit) ||
+    page < 1 ||
+    limit < 1 ||
+    limit > MAX_LIMIT
+  ) {
     return null
   }
   const offset = (page - 1) * limit
